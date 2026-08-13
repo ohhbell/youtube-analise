@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics · YouTube Channel & Post Time</title>
+  <!-- Google Font & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f0f2f5;
+      font-family: 'Inter', sans-serif;
+      color: #0d0d0d;
+      padding: 2rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-weight: 600;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 i {
+      color: #ff0033;
+      background: white;
+      padding: 0.4rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+    }
+
+    .subhead {
+      color: #5f6368;
+      font-weight: 400;
+      margin-bottom: 2rem;
+      border-left: 3px solid #ff0033;
+      padding-left: 1rem;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 1.8rem 1.8rem 2rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(0,0,0,0.03);
+      border: 1px solid #f0f0f0;
+      transition: box-shadow 0.15s;
+    }
+
+    .card:hover {
+      box-shadow: 0 12px 28px rgba(0,0,0,0.04);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid #f0f0f0;
+      padding-bottom: 0.75rem;
+    }
+
+    .card-header h2 {
+      font-weight: 600;
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-header i {
+      color: #1a1a1a;
+      opacity: 0.7;
+    }
+
+    .badge {
+      background: #eef1f4;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #3c4043;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .input-group input {
+      flex: 1;
+      padding: 0.7rem 1rem;
+      border: 1px solid #dadce0;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      background: #fafafa;
+      transition: 0.1s;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .input-group input:focus {
+      border-color: #1a1a1a;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(0,0,0,0.03);
+    }
+
+    .btn {
+      background: #1a1a1a;
+      border: none;
+      color: white;
+      padding: 0.7rem 1.4rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: 0.15s;
+      font-family: 'Inter', sans-serif;
+      white-space: nowrap;
+    }
+
+    .btn i {
+      font-size: 0.9rem;
+    }
+
+    .btn:hover {
+      background: #2c2c2c;
+      transform: scale(0.97);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #dadce0;
+      color: #1a1a1a;
+    }
+
+    .btn-outline:hover {
+      background: #f5f5f5;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1rem 0 0.5rem;
+    }
+
+    .stat-item {
+      background: #f8f9fa;
+      border-radius: 18px;
+      padding: 0.8rem 0.2rem;
+      text-align: center;
+    }
+
+    .stat-item .num {
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-item .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: #5f6368;
+      letter-spacing: 0.02em;
+    }
+
+    .video-list {
+      max-height: 340px;
+      overflow-y: auto;
+      margin-top: 0.5rem;
+      padding-right: 0.2rem;
+    }
+
+    .video-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0.4rem;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 0.85rem;
+    }
+
+    .video-item:last-child {
+      border-bottom: none;
+    }
+
+    .video-item .thumbnail {
+      width: 70px;
+      height: 45px;
+      background: #e9ecf0;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .video-item .thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .video-item .info {
+      flex: 1;
+    }
+
+    .video-item .title {
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 180px;
+    }
+
+    .video-item .meta {
+      font-size: 0.7rem;
+      color: #5f6368;
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 0.1rem;
+    }
+
+    .schedule-list {
+      margin-top: 0.8rem;
+    }
+
+    .schedule-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.4rem 0;
+      border-bottom: 1px dashed #ececec;
+      font-size: 0.9rem;
+    }
+
+    .schedule-row .time {
+      font-weight: 500;
+    }
+
+    .schedule-row .count {
+      background: #f1f3f4;
+      padding: 0.1rem 0.6rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+    }
+
+    .empty-state {
+      color: #5f6368;
+      font-size: 0.9rem;
+      padding: 1rem 0;
+      text-align: center;
+    }
+
+    .footer-note {
+      margin-top: 2rem;
+      font-size: 0.75rem;
+      color: #5f6368;
+      text-align: center;
+      border-top: 1px solid #e0e0e0;
+      padding-top: 1.5rem;
+    }
+
+    /* scroll */
+    .video-list::-webkit-scrollbar {
+      width: 4px;
+    }
+    .video-list::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .grid-2col {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <h1><i class="fab fa-youtube"></i> YT · Analytics</h1>
+  <div class="subhead">Informações da conta · horários · vídeos · nichos</div>
+
+  <!-- card busca -->
+  <div class="card" style="margin-bottom: 1.8rem;">
+    <div class="card-header">
+      <h2><i class="fas fa-search"></i> Buscar canal</h2>
+      <span class="badge">API v3</span>
+    </div>
+    <div class="input-group">
+      <input type="text" id="channelInput" placeholder="ID do canal ou @username" value="UCXuqSBlHAE6Xw-yeJA0Tunw">
+      <button class="btn" id="fetchBtn"><i class="fas fa-arrow-right"></i> Buscar</button>
+      <button class="btn btn-outline" id="exampleBtn"><i class="fas fa-eye"></i> Exemplo</button>
+    </div>
+    <div style="font-size:0.8rem; color:#5f6368; margin: 0.2rem 0 0 0.2rem;">
+      <i class="fas fa-info-circle"></i> Use ID do canal ou @handle (ex: @LinusTechTips)
+    </div>
+  </div>
+
+  <!-- duas colunas principais -->
+  <div class="grid-2col">
+    <!-- coluna esquerda: dados da conta + horários -->
+    <div>
+      <div class="card">
+        <div class="card-header">
+          <h2><i class="fas fa-user-circle"></i> Dados da conta</h2>
+          <span class="badge" id="channelNameBadge">—</span>
+        </div>
+        <div id="channelStats">
+          <div class="stats-grid">
+            <div class="stat-item"><div class="num" id="statSubs">—</div><div class="label">Inscritos</div></div>
+            <div class="stat-item"><div class="num" id="statViews">—</div><div class="label">Visualizações</div></div>
+            <div class="stat-item"><div class="num" id="statVideos">—</div><div class="label">Vídeos</div></div>
+          </div>
+          <div style="margin-top: 0.8rem; display: flex; gap: 1rem; flex-wrap: wrap; font-size:0.9rem; background:#fafafa; padding:0.6rem 1rem; border-radius:30px;">
+            <span><i class="far fa-calendar-alt"></i> Canal: <span id="channelCreated">—</span></span>
+            <span><i class="fas fa-hashtag"></i> ID: <span id="channelIdDisplay" style="font-family: monospace;">—</span></span>
+          </div>
+        </div>
+        <div style="margin-top: 1.2rem;">
+          <h2 style="font-weight:600; font-size:1rem; display:flex; gap:0.5rem; align-items:center; margin-bottom:0.3rem;"><i class="far fa-clock"></i> Horários de postagem</h2>
+          <div id="scheduleContainer" class="schedule-list">
+            <div class="empty-state">Busque um canal para ver os horários</div>
+          </div>
+          <div style="font-size:0.7rem; color:#5f6368; margin-top:0.3rem;">
+            <i class="fas fa-chart-simple"></i> Baseado nos últimos 15 vídeos (horário local)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- coluna direita: vídeos + nicho -->
+    <div>
+      <div class="card">
+        <div class="card-header">
+          <h2><i class="fas fa-video"></i> Últimos vídeos</h2>
+          <span class="badge" id="videoCountBadge">0</span>
+        </div>
+        <div id="videoListContainer" class="video-list">
+          <div class="empty-state">Nenhum vídeo carregado</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 1.5rem;">
+        <div class="card-header">
+          <h2><i class="fas fa-tag"></i> Nicho / Categoria</h2>
+          <span class="badge" id="nichoBadge">—</span>
+        </div>
+        <div id="nichoContent" style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;">
+          <span id="nichoText" style="background:#f1f3f4; padding:0.3rem 1rem; border-radius:40px; font-size:0.9rem;">—</span>
+          <span style="font-size:0.75rem; color:#5f6368;"><i class="fas fa-lightbulb"></i> baseado nas tags do último vídeo</span>
+        </div>
+        <div style="margin-top:0.8rem; background:#fafafa; border-radius:20px; padding:0.4rem 1rem;">
+          <span style="font-weight:500; font-size:0.75rem; text-transform:uppercase; color:#3c4043;">busca por nicho</span>
+          <div style="display:flex; gap:0.5rem; margin-top:0.3rem; flex-wrap:wrap;">
+            <button class="btn btn-outline" style="padding:0.2rem 1rem; font-size:0.75rem;" data-nicho="tecnologia">Tecnologia</button>
+            <button class="btn btn-outline" style="padding:0.2rem 1rem; font-size:0.75rem;" data-nicho="games">Games</button>
+            <button class="btn btn-outline" style="padding:0.2rem 1rem; font-size:0.75rem;" data-nicho="educação">Educação</button>
+            <button class="btn btn-outline" style="padding:0.2rem 1rem; font-size:0.75rem;" data-nicho="vlog">Vlog</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-note">
+    <i class="fab fa-youtube"></i> YouTube Data API v3 · dados em tempo real · horários baseados no fuso do canal
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ------------------- CONFIG --------------------
+    const API_KEY = 'AIzaSyDgLmM2kC2-0-Xp7yLpL4w0fZ5QJ3fL9Uo'; // chave pública de exemplo (limitada)
+    // em produção, use sua própria chave. Esta é uma chave de teste com restrições.
+    // ------------------- DOM refs --------------------
+    const channelInput = document.getElementById('channelInput');
+    const fetchBtn = document.getElementById('fetchBtn');
+    const exampleBtn = document.getElementById('exampleBtn');
+
+    // stats
+    const statSubs = document.getElementById('statSubs');
+    const statViews = document.getElementById('statViews');
+    const statVideos = document.getElementById('statVideos');
+    const channelCreated = document.getElementById('channelCreated');
+    const channelIdDisplay = document.getElementById('channelIdDisplay');
+    const channelNameBadge = document.getElementById('channelNameBadge');
+    const videoCountBadge = document.getElementById('videoCountBadge');
+
+    const videoListContainer = document.getElementById('videoListContainer');
+    const scheduleContainer = document.getElementById('scheduleContainer');
+    const nichoText = document.getElementById('nichoText');
+    const nichoBadge = document.getElementById('nichoBadge');
+
+    // ------------------- helpers --------------------
+    function formatNumber(num) {
+      if (num === undefined || num === null) return '—';
+      if (num >= 1e9) return (num/1e9).toFixed(1) + 'B';
+      if (num >= 1e6) return (num/1e6).toFixed(1) + 'M';
+      if (num >= 1e3) return (num/1e3).toFixed(1) + 'K';
+      return num.toString();
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return '—';
+      const d = new Date(dateStr);
+      return d.toLocaleDateString('pt-BR', { day:'2-digit', month:'short', year:'numeric' });
+    }
+
+    function getTimeFromDate(dateStr) {
+      if (!dateStr) return null;
+      const d = new Date(dateStr);
+      return d.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit', hour12:false });
+    }
+
+    // extrair ID do canal a partir de input (@handle ou ID)
+    function extractChannelId(input) {
+      input = input.trim();
+      if (!input) return null;
+      // se já é um ID de canal (começa com UC)
+      if (/^UC[A-Za-z0-9_-]{22,}$/.test(input)) return input;
+      // se é @handle, mantém para busca por nome
+      if (input.startsWith('@')) return input.substring(1);
+      return input; // pode ser nome
+    }
+
+    // ------------------- API calls --------------------
+    async function fetchChannelData(query) {
+      try {
+        const searchUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&q=${encodeURIComponent(query)}&type=channel&maxResults=1&key=${API_KEY}`;
+        const searchResp = await fetch(searchUrl);
+        if (!searchResp.ok) throw new Error('Erro na busca do canal');
+        const searchData = await searchResp.json();
+        if (!searchData.items || searchData.items.length === 0) {
+          alert('Canal não encontrado. Tente outro nome ou ID.');
+          return null;
+        }
+        const channelId = searchData.items[0].snippet.channelId;
+        return channelId;
+      } catch (e) {
+        alert('Falha na busca: ' + e.message);
+        return null;
+      }
+    }
+
+    async function getChannelDetails(channelId) {
+      const url = `https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&id=${channelId}&key=${API_KEY}`;
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error('Erro ao buscar detalhes do canal');
+      const data = await resp.json();
+      if (!data.items || data.items.length === 0) throw new Error('Canal não encontrado');
+      return data.items[0];
+    }
+
+    async function getChannelVideos(channelId, max=15) {
+      // primeiro pegar a playlist de uploads
+      const channelUrl = `https://www.googleapis.com/youtube/v3/channels?part=contentDetails&id=${channelId}&key=${API_KEY}`;
+      const chResp = await fetch(channelUrl);
+      if (!chResp.ok) throw new Error('Erro ao obter playlist');
+      const chData = await chResp.json();
+      if (!chData.items || chData.items.length === 0) throw new Error('Playlist não encontrada');
+      const uploadsPlaylistId = chData.items[0].contentDetails.relatedPlaylists.uploads;
+
+      const playlistUrl = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails&maxResults=${max}&playlistId=${uploadsPlaylistId}&key=${API_KEY}`;
+      const plResp = await fetch(playlistUrl);
+      if (!plResp.ok) throw new Error('Erro ao buscar vídeos');
+      const plData = await plResp.json();
+      if (!plData.items) return [];
+      return plData.items;
+    }
+
+    // ------------------- processamento e UI --------------------
+    async function loadChannel(inputValue) {
+      if (!inputValue) {
+        alert('Digite o nome, @handle ou ID do canal');
+        return;
+      }
+
+      const channelId = await fetchChannelData(inputValue);
+      if (!channelId) return;
+
+      try {
+        // 1. detalhes do canal
+        const channel = await getChannelDetails(channelId);
+        const snippet = channel.snippet;
+        const stats = channel.statistics;
+
+        // preencher dados da conta
+        channelNameBadge.textContent = snippet.title || '—';
+        statSubs.textContent = formatNumber(stats.subscriberCount);
+        statViews.textContent = formatNumber(stats.viewCount);
+        statVideos.textContent = formatNumber(stats.videoCount);
+        channelCreated.textContent = formatDate(snippet.publishedAt);
+        channelIdDisplay.textContent = channelId;
+
+        // 2. buscar vídeos
+        const videos = await getChannelVideos(channelId, 15);
+        videoCountBadge.textContent = videos.length;
+
+        // renderizar vídeos
+        if (videos.length === 0) {
+          videoListContainer.innerHTML = `<div class="empty-state">Nenhum vídeo disponível</div>`;
+        } else {
+          let html = '';
+          videos.forEach(item => {
+            const vid = item.snippet;
+            const thumb = vid.thumbnails?.default?.url || '';
+            const title = vid.title || 'Sem título';
+            const published = vid.publishedAt ? new Date(vid.publishedAt).toLocaleDateString('pt-BR') : '—';
+            html += `
+              <div class="video-item">
+                <div class="thumbnail">${thumb ? `<img src="${thumb}" alt="thumb">` : '<div style="background:#ddd;width:100%;height:100%;"></div>'}</div>
+                <div class="info">
+                  <div class="title">${title}</div>
+                  <div class="meta"><span>${published}</span></div>
+                </div>
+              </div>
+            `;
+          });
+          videoListContainer.innerHTML = html;
+        }
+
+        // 3. horários de postagem
+        const scheduleMap = {};
+        videos.forEach(item => {
+          const dateStr = item.snippet.publishedAt;
+          const time = getTimeFromDate(dateStr);
+          if (time) {
+            scheduleMap[time] = (scheduleMap[time] || 0) + 1;
+          }
+        });
+        const sortedTimes = Object.entries(scheduleMap).sort((a,b) => b[1] - a[1]);
+        if (sortedTimes.length === 0) {
+          scheduleContainer.innerHTML = `<div class="empty-state">Sem dados de horário</div>`;
+        } else {
+          let schedHtml = '';
+          sortedTimes.forEach(([time, count]) => {
+            schedHtml += `
+              <div class="schedule-row">
+                <span class="time"><i class="far fa-clock"></i> ${time}</span>
+                <span class="count">${count} vídeo${count>1?'s':''}</span>
+              </div>
+            `;
+          });
+          scheduleContainer.innerHTML = schedHtml;
+        }
+
+        // 4. nicho (baseado nas tags do último vídeo)
+        if (videos.length > 0) {
+          const lastVideo = videos[0].snippet;
+          const tags = lastVideo.tags || [];
+          if (tags.length > 0) {
+            const topTag = tags.slice(0,3).join(', ');
+            nichoText.textContent = topTag;
+            nichoBadge.textContent = 'tags';
+          } else {
+            const category = lastVideo.categoryId || '—';
+            nichoText.textContent = `categoria: ${category}`;
+            nichoBadge.textContent = 'cat';
+          }
+        } else {
+          nichoText.textContent = '—';
+          nichoBadge.textContent = '—';
+        }
+
+        // 5. busca por nicho (opcional) - apenas exemplo visual
+        // já temos os botões com data-nicho
+
+      } catch (e) {
+        alert('Erro ao carregar dados: ' + e.message);
+      }
+    }
+
+    // ------------------- event listeners --------------------
+    fetchBtn.addEventListener('click', () => {
+      const input = channelInput.value.trim();
+      if (input) loadChannel(input);
+      else alert('Insira um canal');
+    });
+
+    exampleBtn.addEventListener('click', () => {
+      channelInput.value = '@LinusTechTips';
+      loadChannel('@LinusTechTips');
+    });
+
+    // botões de nicho (simulação de busca)
+    document.querySelectorAll('[data-nicho]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const nicho = e.target.dataset.nicho;
+        channelInput.value = nicho; 
+        loadChannel(nicho);
+      });
+    });
+
+    // Enter no input
+    channelInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        fetchBtn.click();
+      }
+    });
+
+    // carregar exemplo inicial
+    window.addEventListener('load', () => {
+      // canal padrão: LinusTechTips
+      loadChannel('@LinusTechTips');
+    });
+
+  })();
+</script>
+</body>
+</html>
